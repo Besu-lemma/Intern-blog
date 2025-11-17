@@ -5,6 +5,19 @@ app_description = "Develop a professional full-stack Blog Management application
 app_email = "besufikadle95@gmail.com"
 app_license = "mit"
 
+# import intern_blog.intern_blog.custom.monkey_patch
+
+doc_events = {
+    "IB Post": {
+        "validate": "intern_blog.intern_blog.api.ib_post_validate",
+        "on_update": "intern_blog.intern_blog.api.ib_post_on_update"
+    }
+}
+
+override_doctype_class = {
+    "IB Post": "intern_blog.intern_blog.doctype.ib_post.ib_post.IBPost"
+}
+
 # Apps
 # ------------------
 
