@@ -6,7 +6,6 @@
  "engine": "InnoDB",
  "field_order": [
   "title",
-  "image",
   "content",
   "status",
   "author",
@@ -65,17 +64,12 @@
    "fieldtype": "Table",
    "label": "Comments",
    "options": "IB Comment"
-  },
-  {
-   "fieldname": "image",
-   "fieldtype": "Attach Image",
-   "label": "Image"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-11-16 20:01:58.408718",
+ "modified": "2025-11-18 15:46:33.282105",
  "modified_by": "Administrator",
  "module": "Intern Blog",
  "name": "IB Post",

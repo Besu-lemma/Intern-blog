@@ -53,24 +53,45 @@ def bulk_publish(post_names):
     }
 
 @frappe.whitelist()
-def get_post_summary():
-    """summary of posts for dashboard"""
+def get_summary():
 
-    total_posts = frappe.db.count("IB Post")
-    draft_count = frappe.db.count("IB Post", filters={"status": "Draft"})
-    published_count = frappe.db.count("IB Post", filters={"status": "Published"})
+    #i use db.get_all for better performance beacause we only need the status field so it's faster for aggregate queries 
+
+    totals = frappe.db.get_all(  
+        doctype="IB Post",
+        fields=["status"],
+        as_list=True
+    )
+
+    total_posts = len(totals)
+    draft_count = sum(1 for row in totals if row[0] == "Draft")
+    published_count = total_posts - draft_count
 
     recent_posts = frappe.get_all(
         "IB Post",
         fields=["name", "title", "author", "publish_date", "status"],
         filters={"status": "Published"},
         order_by="publish_date desc",
-        limit=5
+        limit=5,
     )
 
+   #count comments and category using db.count for efficiency because i trying to show the total number onl
+
+    comment_count = frappe.db.count("IB Comment")
+
+    category_count = frappe.db.count("IB Category")
+
     return {
-        "total_posts": total_posts,
-        "draft_count": draft_count,
-        "published_count": published_count,
-        "recent_posts": recent_posts
+        "posts": {
+            "total": total_posts,
+            "draft": draft_count,
+            "published": published_count,
+            "recent": recent_posts,
+        },
+        "comments": {
+            "total": comment_count,
+        },
+        "categories": {
+            "total": category_count,
+        },
     }
