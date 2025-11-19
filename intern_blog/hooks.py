@@ -11,6 +11,13 @@ doc_events = {
     "IB Post": {
         "validate": "intern_blog.intern_blog.api.ib_post_validate",
         "on_update": "intern_blog.intern_blog.api.ib_post_on_update"
+    },
+    "IB Comment": {
+        "validate": "intern_blog.intern_blog.custom.ib_comment.ib_comment_validate",
+    },
+
+    "IB Category": {
+        "validate": "intern_blog.intern_blog.custom.ib_category.validate_category",
     }
 }
 
